@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: "Awang's App",
       theme: ThemeData(
-        primarySwatch: Colors.purple,
+        primarySwatch: Colors.teal,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
       home: MyHomePage(),
@@ -45,7 +45,7 @@ class MyHomePage extends StatelessWidget {
 }
 
 class TextInputWidget extends StatefulWidget {
-  const new({super.key});
+  const TextInputWidget({super.key});
 
   @override
   State<TextInputWidget> createState() => _TextInputWidgetState();
@@ -61,10 +61,7 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   }
 
   void changeText(text) {
-    if (text == "fuck") {
-      controller.clear();
-      text = "No Cursing Allowed!";
-    } else if (text == "shit") {
+    if (text.toLowerCase() == "fuck" || text.toLowerCase() == "shit") {
       controller.clear();
       text = "No Cursing Allowed!";
     }
@@ -78,15 +75,43 @@ class _TextInputWidgetState extends State<TextInputWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        TextField(
-          controller: this.controller,
-          decoration: InputDecoration(
-            prefixIcon: Icon(Icons.message),
-            labelText: 'Type a message: ',
+        SizedBox(height: 20), //Gap between appbar and textfield
+        SizedBox(
+          width: 400,
+          child: TextField(
+            controller: this.controller,
+            decoration: InputDecoration(
+              prefixIcon: Icon(Icons.message),
+              labelText: 'Type a message to be displayed: ',
+              labelStyle: TextStyle(
+                color: const Color.fromARGB(255, 134, 200, 167),
+              ),
+              floatingLabelStyle: TextStyle(
+                color: const Color.fromARGB(255, 11, 79, 78),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(
+                  color: const Color.fromARGB(255, 16, 118, 116),
+                  width: 5.0,
+                ),
+              ),
+            ),
+            onChanged: (text) => this.changeText(text),
           ),
-          onChanged: (text) => this.changeText(text),
         ),
-        Text(this.text),
+        SizedBox(height: 10), //Gap between textfield and text
+        Text(
+          this.text,
+          style: TextStyle(
+            fontFamily: 'Times New Roman',
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ],
     );
   }
